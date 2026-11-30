@@ -176,7 +176,7 @@ The React/Vite dashboard served at `http://localhost:8000` provides **6 integrat
 | Objective | Focus Area | Target KPI | Measured Result | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **O1** | Telemetry Ingestion, Normalization & Graph Correlation | Zero silent drops, ≥75% alert compression, ≥95% cluster purity | **92.71%** alert compression, **100.0%** cluster purity, 7 parsers + Quarantine | Achieved |
-| **O2** | Hybrid Rule + ML Detection Fusion | F1 ≥ 0.90, FPR ≤ 5%, outperform baselines | **F1 = 0.9614**, Precision `0.9545`, Recall `0.9683`, **FPR = 3.75%** | Achieved |
+| **O2** | Hybrid Rule + ML Detection Fusion | F1 ≥ 0.90, FPR ≤ 5%, outperform baselines | **F1 = 0.9614**, Precision `0.9299`, Recall `0.9950`, **FPR = 3.75%** | Achieved |
 | **O3** | Explainable AI (SHAP) & Markov Forecasting | Global + local SHAP on both ML models, Markov Top-3 ≥ 70% | **SHAP TreeExplainer** active (XGB AUC `0.989`, IsoForest AUC `1.000`), **Markov Top-3 = 70.59%** | Achieved |
 | **O4** | Grounded Multi-Agent GenAI & Hybrid RAG | MRR ≥ 0.95, Faithfulness ≥ 95%, Schema = 100%, Injection ASR = 0% | **MRR = 1.0000** (`nDCG@5 = 0.9708`), **98.6%** faithfulness, **100%** Draft-07, **0.0% ASR** (0/35) | Achieved |
 | **O5** | Human-Gated SOAR & Command Center | 100% disruptive approval gating, offline mode, S1–S5 coverage | Dry-run SOAR + rollback active, **100% S1–S5 coverage**, **132/132 tests passing** | Validated |
@@ -189,11 +189,11 @@ Measured by [`experiments/comparative_study.py`](experiments/comparative_study.p
 
 | Detector | Precision | Recall | F1-Score | FPR (lower better) | Accuracy | Latency (ms/win) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Rule-Only (YAML R01–R10) | 84.30% | 86.43% | 85.35% | 6.75% | 90.00% | 0.08 ms |
-| ML-Only (XGBoost Flow) | 95.88% | 46.50% | 62.63% | 1.00% | 81.50% | 0.18 ms |
-| ML-Only (Isolation Forest Auth) | 83.33% | 50.00% | 62.50% | 5.00% | 80.00% | 0.24 ms |
+| Rule-Only (YAML R01–R10) | 86.22% | 84.50% | 85.35% | 6.75% | 90.33% | 0.08 ms |
+| ML-Only (XGBoost Flow) | 97.14% | 51.00% | 66.89% | 0.75% | 83.17% | 0.18 ms |
+| ML-Only (Isolation Forest Auth) | 82.81% | 53.00% | 64.63% | 5.50% | 80.67% | 0.24 ms |
 | ML-Only Ensemble (Flow + Auth) | 88.89% | 100.00% | 94.12% | 6.25% | 95.83% | 0.45 ms |
-| **H-SOC Hybrid Fusion (Proposed)** | **92.89%** | **99.50%** | **96.14%** | **3.75%** | **97.33%** | **0.55 ms** |
+| **H-SOC Hybrid Fusion (Proposed)** | **92.99%** | **99.50%** | **96.14%** | **3.75%** | **97.33%** | **0.55 ms** |
 
 ---
 
