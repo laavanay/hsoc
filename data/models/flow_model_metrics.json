@@ -1,0 +1,50 @@
+{
+  "model_id": "xgboost_flow",
+  "model_name": "XGBoost Flow Classifier",
+  "dataset_source": "CICIDS2017/UNSW-NB15-modeled synthetic benchmark (n=2400)",
+  "trained_at": "2026-11-30T17:15:19.501555+00:00",
+  "n_train": 1800,
+  "n_test": 600,
+  "features": [
+    "flow_duration_ms",
+    "tot_fwd_pkts",
+    "tot_bwd_pkts",
+    "flow_bytes_per_sec",
+    "flow_pkts_per_sec",
+    "syn_flag_cnt",
+    "rst_flag_cnt",
+    "dst_port_entropy",
+    "avg_pkt_size",
+    "asset_criticality"
+  ],
+  "holdout_metrics": {
+    "accuracy": 0.9867,
+    "precision": 0.9811,
+    "recall": 0.9811,
+    "f1": 0.9811,
+    "roc_auc": 0.9894,
+    "fpr": 0.0103
+  },
+  "cv_5fold": {
+    "mean_f1": 0.9779,
+    "std_f1": 0.0089,
+    "mean_roc_auc": 0.9806,
+    "std_roc_auc": 0.0085
+  },
+  "confusion_matrix": {
+    "tn": 384,
+    "fp": 4,
+    "fn": 4,
+    "tp": 208,
+    "matrix": [
+      [
+        384,
+        4
+      ],
+      [
+        4,
+        208
+      ]
+    ]
+  }
+}

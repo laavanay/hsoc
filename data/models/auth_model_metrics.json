@@ -1,0 +1,50 @@
+{
+  "model_id": "isolation_forest_auth",
+  "model_name": "Isolation Forest Auth Anomaly Detector",
+  "dataset_source": "LANL-modeled enterprise auth benchmark (n=2000)",
+  "trained_at": "2026-11-30T17:15:20.307473+00:00",
+  "n_train_benign": 1200,
+  "n_test": 500,
+  "features": [
+    "fail_count",
+    "success_count",
+    "fail_ratio",
+    "distinct_users",
+    "distinct_hosts",
+    "distinct_srcs",
+    "hour_of_day",
+    "privileged",
+    "mean_inter_arrival",
+    "new_src_for_user"
+  ],
+  "holdout_metrics": {
+    "accuracy": 0.96,
+    "precision": 0.8333,
+    "recall": 1.0,
+    "f1": 0.9091,
+    "roc_auc": 0.9999,
+    "fpr": 0.05
+  },
+  "cv_5fold": {
+    "mean_f1": 0.9041,
+    "std_f1": 0.0222,
+    "mean_roc_auc": 0.9999,
+    "std_roc_auc": 0.0001
+  },
+  "confusion_matrix": {
+    "tn": 380,
+    "fp": 20,
+    "fn": 0,
+    "tp": 100,
+    "matrix": [
+      [
+        380,
+        20
+      ],
+      [
+        0,
+        100
+      ]
+    ]
+  }
+}

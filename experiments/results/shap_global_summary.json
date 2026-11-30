@@ -1,0 +1,248 @@
+{
+  "generated_at": "2026-11-30T17:20:44.216959+00:00",
+  "shap_version": "0.46.0",
+  "objective_alignment": {
+    "objective_id": "O3",
+    "title": "Explainable Hybrid Detection & Attack Forecasting",
+    "method": "SHAP (SHapley Additive exPlanations) \u2014 Game-theoretic additive feature attributions",
+    "guarantee": "Exact local accuracy: base_value + sum(shap_values) == model_output"
+  },
+  "models": {
+    "xgboost_flow": {
+      "model_id": "xgboost_flow",
+      "model_name": "XGBoost Network Flow Classifier",
+      "explainer": "shap.TreeExplainer",
+      "dataset": "CICIDS2017/UNSW-NB15-modeled synthetic benchmark (n=2400)",
+      "samples_evaluated": 300,
+      "base_value": -0.60719,
+      "metrics": {
+        "accuracy": 0.9867,
+        "precision": 0.9811,
+        "recall": 0.9811,
+        "f1": 0.9811,
+        "roc_auc": 0.9894,
+        "fpr": 0.0103
+      },
+      "global_importance": [
+        {
+          "feature": "rst_flag_cnt",
+          "label": "RST Flag Count",
+          "description": "TCP RST packets returned from closed ports during vertical or horizontal port scanning.",
+          "mean_abs_shap": 1.60097,
+          "importance_pct": 26.06,
+          "mean_signed_shap": -0.4612,
+          "max_abs_shap": 2.67217,
+          "mean_feature_value": 6.957
+        },
+        {
+          "feature": "syn_flag_cnt",
+          "label": "SYN Flag Count",
+          "description": "TCP SYN packets observed; high SYN counts indicate reconnaissance or half-open scans.",
+          "mean_abs_shap": 1.16438,
+          "importance_pct": 18.95,
+          "mean_signed_shap": 0.00662,
+          "max_abs_shap": 3.35805,
+          "mean_feature_value": 12.212
+        },
+        {
+          "feature": "avg_pkt_size",
+          "label": "Avg Packet Size (B)",
+          "description": "Mean payload packet size in bytes; tiny uniform packets indicate scanning/C2 beacons.",
+          "mean_abs_shap": 0.60806,
+          "importance_pct": 9.9,
+          "mean_signed_shap": -0.25507,
+          "max_abs_shap": 1.84652,
+          "mean_feature_value": 371.338
+        },
+        {
+          "feature": "tot_fwd_pkts",
+          "label": "Forward Packets",
+          "description": "Total packets sent from source to destination in the flow window.",
+          "mean_abs_shap": 0.52469,
+          "importance_pct": 8.54,
+          "mean_signed_shap": 0.13304,
+          "max_abs_shap": 1.82271,
+          "mean_feature_value": 25.332
+        },
+        {
+          "feature": "tot_bwd_pkts",
+          "label": "Backward Packets",
+          "description": "Total response packets sent back from destination; low ratio signals unanswered probes.",
+          "mean_abs_shap": 0.49816,
+          "importance_pct": 8.11,
+          "mean_signed_shap": 0.01426,
+          "max_abs_shap": 1.2906,
+          "mean_feature_value": 7.15
+        },
+        {
+          "feature": "dst_port_entropy",
+          "label": "Dst Port Entropy",
+          "description": "Shannon entropy of targeted destination ports; high entropy reflects multi-port probing.",
+          "mean_abs_shap": 0.43564,
+          "importance_pct": 7.09,
+          "mean_signed_shap": 0.06489,
+          "max_abs_shap": 1.84836,
+          "mean_feature_value": 1.315
+        },
+        {
+          "feature": "flow_bytes_per_sec",
+          "label": "Flow Bytes/sec",
+          "description": "Byte transfer rate; spikes correlate with volumetric floods or data exfiltration.",
+          "mean_abs_shap": 0.39902,
+          "importance_pct": 6.49,
+          "mean_signed_shap": -0.04205,
+          "max_abs_shap": 1.39071,
+          "mean_feature_value": 18489.29
+        },
+        {
+          "feature": "asset_criticality",
+          "label": "Asset Criticality (1-5)",
+          "description": "Business criticality rating of the targeted enterprise host from asset inventory.",
+          "mean_abs_shap": 0.30962,
+          "importance_pct": 5.04,
+          "mean_signed_shap": -0.00464,
+          "max_abs_shap": 0.6981,
+          "mean_feature_value": 3.097
+        },
+        {
+          "feature": "flow_pkts_per_sec",
+          "label": "Flow Packets/sec",
+          "description": "Packet arrival rate; rapid rates signify port sweeps, fuzzing, or SYN floods.",
+          "mean_abs_shap": 0.30542,
+          "importance_pct": 4.97,
+          "mean_signed_shap": 0.04025,
+          "max_abs_shap": 0.90578,
+          "mean_feature_value": 53.599
+        },
+        {
+          "feature": "flow_duration_ms",
+          "label": "Flow Duration (ms)",
+          "description": "Duration of the network flow in milliseconds; very short bursts indicate scans or DoS.",
+          "mean_abs_shap": 0.29846,
+          "importance_pct": 4.86,
+          "mean_signed_shap": 0.00165,
+          "max_abs_shap": 0.99705,
+          "mean_feature_value": 2601.091
+        }
+      ]
+    },
+    "isolation_forest_auth": {
+      "model_id": "isolation_forest_auth",
+      "model_name": "Isolation Forest Auth Anomaly Detector",
+      "explainer": "shap.TreeExplainer",
+      "dataset": "LANL-modeled enterprise auth benchmark (n=2000)",
+      "samples_evaluated": 250,
+      "base_value": -11.94222,
+      "metrics": {
+        "accuracy": 0.96,
+        "precision": 0.8333,
+        "recall": 1.0,
+        "f1": 0.9091,
+        "roc_auc": 0.9999,
+        "fpr": 0.05
+      },
+      "global_importance": [
+        {
+          "feature": "distinct_hosts",
+          "label": "Distinct Hosts Targeted",
+          "description": "Number of unique destination hosts accessed (high = lateral movement).",
+          "mean_abs_shap": 0.70214,
+          "importance_pct": 14.37,
+          "mean_signed_shap": 0.15954,
+          "max_abs_shap": 2.79921,
+          "mean_feature_value": 1.566
+        },
+        {
+          "feature": "new_src_for_user",
+          "label": "Unseen Source IP Flag",
+          "description": "Whether the source IP has not been previously observed for this user (1 = novel).",
+          "mean_abs_shap": 0.6667,
+          "importance_pct": 13.65,
+          "mean_signed_shap": 0.32636,
+          "max_abs_shap": 3.95789,
+          "mean_feature_value": 0.244
+        },
+        {
+          "feature": "fail_count",
+          "label": "Auth Failure Count",
+          "description": "Number of failed authentication attempts in the sliding window.",
+          "mean_abs_shap": 0.63003,
+          "importance_pct": 12.9,
+          "mean_signed_shap": 0.30441,
+          "max_abs_shap": 2.22374,
+          "mean_feature_value": 2.634
+        },
+        {
+          "feature": "fail_ratio",
+          "label": "Failure Ratio",
+          "description": "Proportion of authentication attempts that failed (0.0 to 1.0).",
+          "mean_abs_shap": 0.61276,
+          "importance_pct": 12.54,
+          "mean_signed_shap": 0.2831,
+          "max_abs_shap": 2.35973,
+          "mean_feature_value": 0.243
+        },
+        {
+          "feature": "privileged",
+          "label": "Privileged Account Flag",
+          "description": "Whether the target user holds sudo/admin/root privileges (1 = yes, 0 = no).",
+          "mean_abs_shap": 0.59657,
+          "importance_pct": 12.21,
+          "mean_signed_shap": 0.18202,
+          "max_abs_shap": 3.17916,
+          "mean_feature_value": 0.22
+        },
+        {
+          "feature": "distinct_srcs",
+          "label": "Distinct Source IPs",
+          "description": "Number of distinct source IPs authenticating as this user.",
+          "mean_abs_shap": 0.50682,
+          "importance_pct": 10.37,
+          "mean_signed_shap": 0.07113,
+          "max_abs_shap": 3.39885,
+          "mean_feature_value": 1.242
+        },
+        {
+          "feature": "success_count",
+          "label": "Auth Success Count",
+          "description": "Number of successful logins in the sliding window.",
+          "mean_abs_shap": 0.40386,
+          "importance_pct": 8.27,
+          "mean_signed_shap": 0.08439,
+          "max_abs_shap": 3.02347,
+          "mean_feature_value": 2.836
+        },
+        {
+          "feature": "hour_of_day",
+          "label": "Hour of Day (UTC)",
+          "description": "UTC hour of authentication activity; off-hours (00:00-05:00) raise anomaly risk.",
+          "mean_abs_shap": 0.39838,
+          "importance_pct": 8.15,
+          "mean_signed_shap": 0.096,
+          "max_abs_shap": 1.3617,
+          "mean_feature_value": 11.428
+        },
+        {
+          "feature": "mean_inter_arrival",
+          "label": "Mean Inter-Arrival (s)",
+          "description": "Average seconds between consecutive auth events; very small intervals indicate automation.",
+          "mean_abs_shap": 0.36834,
+          "importance_pct": 7.54,
+          "mean_signed_shap": 0.12501,
+          "max_abs_shap": 1.45932,
+          "mean_feature_value": 39.674
+        },
+        {
+          "feature": "distinct_users",
+          "label": "Distinct Users Targeted",
+          "description": "Number of unique usernames attempted from the source IP (high = password spraying).",
+          "mean_abs_shap": 0.0,
+          "importance_pct": 0.0,
+          "mean_signed_shap": 0.0,
+          "max_abs_shap": 0.0,
+          "mean_feature_value": 1.45
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "validated_at": "2026-11-30T17:19:49.738183+00:00",
+  "overall_status": "VALIDATED",
+  "validation_duration_seconds": 0.74,
+  "test_suite": {
+    "executed": true,
+    "status": "PASSED",
+    "total": 132,
+    "passed": 132,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pass_rate_pct": 100.0,
+    "duration_seconds": 123.54
+  },
+  "ml_validation": {
+    "xgboost_flow": {
+      "model_id": "xgboost_flow",
+      "model_name": "XGBoost Flow Classifier",
+      "dataset_source": "CICIDS2017/UNSW-NB15-modeled synthetic benchmark (n=2400)",
+      "trained_at": "2026-11-30T17:15:19.501555+00:00",
+      "n_train": 1800,
+      "n_test": 600,
+      "features": [
+        "flow_duration_ms",
+        "tot_fwd_pkts",
+        "tot_bwd_pkts",
+        "flow_bytes_per_sec",
+        "flow_pkts_per_sec",
+        "syn_flag_cnt",
+        "rst_flag_cnt",
+        "dst_port_entropy",
+        "avg_pkt_size",
+        "asset_criticality"
+      ],
+      "holdout_metrics": {
+        "accuracy": 0.9867,
+        "precision": 0.9811,
+        "recall": 0.9811,
+        "f1": 0.9811,
+        "roc_auc": 0.9894,
+        "fpr": 0.0103
+      },
+      "cv_5fold": {
+        "mean_f1": 0.9779,
+        "std_f1": 0.0089,
+        "mean_roc_auc": 0.9806,
+        "std_roc_auc": 0.0085
+      },
+      "confusion_matrix": {
+        "tn": 384,
+        "fp": 4,
+        "fn": 4,
+        "tp": 208,
+        "matrix": [
+          [
+            384,
+            4
+          ],
+          [
+            4,
+            208
+          ]
+        ]
+      }
+    },
+    "isolation_forest_auth": {
+      "model_id": "isolation_forest_auth",
+      "model_name": "Isolation Forest Auth Anomaly Detector",
+      "dataset_source": "LANL-modeled enterprise auth benchmark (n=2000)",
+      "trained_at": "2026-11-30T17:15:20.307473+00:00",
+      "n_train_benign": 1200,
+      "n_test": 500,
+      "features": [
+        "fail_count",
+        "success_count",
+        "fail_ratio",
+        "distinct_users",
+        "distinct_hosts",
+        "distinct_srcs",
+        "hour_of_day",
+        "privileged",
+        "mean_inter_arrival",
+        "new_src_for_user"
+      ],
+      "holdout_metrics": {
+        "accuracy": 0.96,
+        "precision": 0.8333,
+        "recall": 1.0,
+        "f1": 0.9091,
+        "roc_auc": 0.9999,
+        "fpr": 0.05
+      },
+      "cv_5fold": {
+        "mean_f1": 0.9041,
+        "std_f1": 0.0222,
+        "mean_roc_auc": 0.9999,
+        "std_roc_auc": 0.0001
+      },
+      "confusion_matrix": {
+        "tn": 380,
+        "fp": 20,
+        "fn": 0,
+        "tp": 100,
+        "matrix": [
+          [
+            380,
+            20
+          ],
+          [
+            0,
+            100
+          ]
+        ]
+      }
+    },
+    "shap_verification": {
+      "status": "VALIDATED",
+      "shap_version": "0.46.0",
+      "models_explained": [
+        "xgboost_flow",
+        "isolation_forest_auth"
+      ],
+      "global_query_latency_ms": 727.21
+    }
+  },
+  "pipeline_validation": {
+    "database_counts": {
+      "events": 1992,
+      "alerts": 22,
+      "incidents": 5,
+      "reports": 5
+    },
+    "scenarios": [
+      {
+        "scenario_id": "S1",
+        "name": "Network Port Scan",
+        "expected_techniques": [
+          "T1046"
+        ],
+        "detected": true,
+        "matched_incident_id": "b8576d23-8e6a-4aab-a431-982759d774c7",
+        "severity": "critical",
+        "risk_score": 80,
+        "has_report": true
+      },
+      {
+        "scenario_id": "S2",
+        "name": "SSH Brute Force",
+        "expected_techniques": [
+          "T1110.001",
+          "T1110"
+        ],
+        "detected": true,
+        "matched_incident_id": "0651668d-c379-47d0-8292-716fdac1e370",
+        "severity": "high",
+        "risk_score": 74,
+        "has_report": true
+      },
+      {
+        "scenario_id": "S3",
+        "name": "Unauthorized Privilege Escalation",
+        "expected_techniques": [
+          "T1548.003",
+          "T1548",
+          "T1098"
+        ],
+        "detected": true,
+        "matched_incident_id": "053e6546-ec6f-4407-b183-27676f890bfd",
+        "severity": "high",
+        "risk_score": 66,
+        "has_report": true
+      },
+      {
+        "scenario_id": "S4",
+        "name": "Rogue Persistence Account Creation",
+        "expected_techniques": [
+          "T1136.001",
+          "T1136"
+        ],
+        "detected": true,
+        "matched_incident_id": "f9d0eeda-9582-44e3-beeb-db9c034beca7",
+        "severity": "medium",
+        "risk_score": 57,
+        "has_report": true
+      },
+      {
+        "scenario_id": "S5",
+        "name": "Web Path Probing & Exploitation",
+        "expected_techniques": [
+          "T1595.003",
+          "T1595",
+          "T1190"
+        ],
+        "detected": true,
+        "matched_incident_id": "4ebf60ad-0452-4997-8034-33657a76a241",
+        "severity": "low",
+        "risk_score": 39,
+        "has_report": true
+      }
+    ],
+    "scenario_coverage_pct": 100.0,
+    "schema_validation": {
+      "standard": "JSON Schema Draft-07",
+      "reports_checked": 5,
+      "reports_valid": 5,
+      "pass_rate_pct": 100.0
+    },
+    "citation_verification": {
+      "kb_chunks_indexed": 31,
+      "citations_checked": 29,
+      "citations_verified": 29,
+      "verification_rate_pct": 100.0
+    },
+    "latency_and_reliability": {
+      "db_health_query_ms": 11.56,
+      "ml_inference_ms_per_event": 0.48,
+      "api_target_sla_ms": 200.0,
+      "offline_mode_verified": true
+    }
+  }
+}

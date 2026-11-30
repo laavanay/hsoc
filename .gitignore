@@ -1,0 +1,51 @@
+.env
+*.pyc
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.coverage
+htmlcov/
+
+# Data — raw datasets must be placed manually
+data/raw/
+data/processed/
+data/kb/raw/
+data/kb/manual/
+# Database & SQLite WAL files
+data/hsoc.db
+*.db
+*.db-wal
+*.db-shm
+data/models/*.joblib
+data/models/*.json
+!data/models/flow_model_metrics.json
+!data/models/auth_model_metrics.json
+!data/models/markov/*.json
+
+# Node / dashboard build
+dashboard/node_modules/
+dashboard/dist/
+
+# Local debug & scratch files
+debug.log
+debug_*.py
+_test_run*.py
+test_runner.py
+test_script.py
+scratch/
+*.docx
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Experiments results (generated, not committed)
+experiments/results/*/metrics.json
+experiments/results/*/plots/
+
+.venv/
+venv/
+
